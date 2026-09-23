@@ -1850,6 +1850,11 @@ class GoogleDriveBackupApp:
                 "10"
             ]
 
+            if source_type == "google" and self.source_shared.get():
+                command.append(
+                    "--drive-shared-with-me"
+                )
+
             self.backup_process = self.execute_rclone(
                 command
             )
